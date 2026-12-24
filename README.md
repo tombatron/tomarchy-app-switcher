@@ -2,13 +2,13 @@
 
 A macOS-style Alt+Tab for [Omarchy](https://omarchy.org). Switch between apps, then press Down to pick one of an app's windows.
 
-![The switcher, with three terminal windows listed under the app row](screenshot.png)
+![The switcher, with three terminal windows listed under the app row](preview.png)
 
 It is a plugin for the Omarchy shell, so it follows your theme and font. A quick tap of Alt+Tab goes straight back to the previous app without showing anything.
 
 ## Install
 
-You need a version of Omarchy that has shell plugins and configures Hyprland in Lua. It is developed on Omarchy 4.6.
+You need a version of Omarchy that has shell plugins and configures Hyprland in Lua. It is developed on Omarchy 4.6, and needs nothing beyond what Omarchy ships.
 
 1. Add the plugin:
 

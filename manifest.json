@@ -4,6 +4,7 @@
   "name": "Tomarchy App Switcher",
   "version": "1.0.0",
   "author": "tombatron",
+  "license": "MIT",
   "description": "Alt+Tab between apps, then press Down to pick one of an app's windows",
   "kinds": ["service"],
   "entryPoints": { "service": "Service.qml" }
