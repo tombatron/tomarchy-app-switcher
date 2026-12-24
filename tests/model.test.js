@@ -59,5 +59,11 @@ test("terminal and web app windows find their entry", () => {
   assert.equal(M.terminalEntryId("other", terminals), "")
   const web = [{ id: "HEY", startupClass: "chrome-app.hey.com__-Default" }]
   assert.equal(M.webAppEntryId("chrome-app.hey.com__topics_1-Default", web), "HEY")
+  assert.equal(M.webAppEntryId("brave-app.hey.com__-Default", web), "HEY")
+  assert.equal(M.webAppEntryId("msedge-app.hey.com__-Default", web), "HEY")
+  assert.equal(M.webAppEntryId("brave-hey.com__-Default", web), "")
+  assert.equal(M.webAppEntryId("brave-origin", web), "")
   assert.equal(M.webAppEntryId("firefox", web), "")
+  assert.equal(M.fallbackName("brave-example.com__-Default"), "example.com")
+  assert.equal(M.fallbackName("com.mitchellh.ghostty"), "Ghostty")
 })

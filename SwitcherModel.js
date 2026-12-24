@@ -89,19 +89,29 @@ function terminalEntryId(appId, entries) {
   return ""
 }
 
+// The site in a web app's window name, up to the "__" that ends its host. Each
+// Chromium browser puts its own name in front (chrome-, brave-, msedge-).
+function webAppSite(appId) {
+  var match = /^[a-z]+-([^_]+)__/.exec(appId)
+  return match ? match[1] : ""
+}
+
 // A web app's window is named after the address it opened at, so the entry for
-// the same site claims it. Entries are { id, startupClass }.
+// the same site claims it. Omarchy writes its entries for chrome-, whichever
+// browser opens them. Entries are { id, startupClass }.
 function webAppEntryId(appId, entries) {
-  var match = /^chrome-.+?__/.exec(appId)
-  if (!match) return ""
+  var site = webAppSite(appId)
+  if (!site) return ""
   for (var i = 0; i < entries.length; i++) {
-    if (entries[i].startupClass.indexOf(match[0]) === 0) return entries[i].id
+    if (webAppSite(entries[i].startupClass) === site) return entries[i].id
   }
   return ""
 }
 
 // A readable name for an app without a desktop entry.
 function fallbackName(appId) {
+  var site = webAppSite(appId)
+  if (site) return site
   var name = appId.split(".").pop() || appId
   return name.charAt(0).toUpperCase() + name.slice(1)
 }
@@ -117,6 +127,7 @@ if (typeof module !== "undefined") {
     initialApp: initialApp,
     firstWindow: firstWindow,
     terminalEntryId: terminalEntryId,
+    webAppSite: webAppSite,
     webAppEntryId: webAppEntryId,
     fallbackName: fallbackName
   }

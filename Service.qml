@@ -49,7 +49,7 @@ Item {
   })
 
   readonly property var webAppEntries: DesktopEntries.applications.values.filter(function(entry) {
-    return String(entry.startupClass || "").indexOf("chrome-") === 0
+    return Model.webAppSite(String(entry.startupClass || "")) !== ""
   }).map(function(entry) {
     return { id: entry.id, startupClass: String(entry.startupClass) }
   })
